@@ -1,0 +1,48 @@
+name: hotelease
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: hotelease
+      MYSQL_USER: hotelease
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run setup.ps1 first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run setup.ps1 first}
+    volumes: [mysql_data:/var/lib/mysql]
+    healthcheck:
+      test: [CMD-SHELL, 'mysqladmin ping -h 127.0.0.1 -u root -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 40
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__MySql: Server=mysql;Database=hotelease;User=hotelease;Password=${MYSQL_PASSWORD};Allow User Variables=true
+      PublicUrl: http://localhost:${FRONTEND_PORT:-4270}
+      Seed__Enabled: 'true'
+      Seed__Password: ${SEED_PASSWORD:?Run setup.ps1 first}
+      Payment__Provider: ${PAYMENT_PROVIDER:-LocalSandbox}
+      Payment__ServerKey: ${MIDTRANS_SERVER_KEY:-}
+      Mail__Host: mailpit
+      Mail__Port: 1025
+      MediaPath: /app/media
+    ports: ['127.0.0.1:${BACKEND_PORT:-5270}:8080']
+    volumes: [media_data:/app/media]
+    depends_on:
+      mysql: {condition: service_healthy}
+      mailpit: {condition: service_started}
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ['127.0.0.1:${FRONTEND_PORT:-4270}:80']
+    depends_on: [backend]
+    restart: unless-stopped
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ['127.0.0.1:${MAIL_PORT:-8270}:8025']
+    restart: unless-stopped
+volumes:
+  mysql_data:
+  media_data:

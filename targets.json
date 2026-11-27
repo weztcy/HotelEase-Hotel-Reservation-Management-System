@@ -1,0 +1,429 @@
+{
+  "baseUrl": "http://127.0.0.1:4270",
+  "format": "1",
+  "outDir": "screenshots",
+  "targets": [
+    {
+      "module": "01-Public",
+      "name": "Halaman Beranda / Katalog Populer",
+      "route": "/",
+      "role": "Public",
+      "waitForSelector": ".catalog-head, .hotel-card, .search-card, main"
+    },
+    {
+      "module": "01-Public",
+      "name": "Jelajah Hotel & Filter Pencarian",
+      "route": "/hotels",
+      "role": "Public",
+      "waitForSelector": ".filter-bar, .hotel-card, main"
+    },
+    {
+      "module": "01-Public",
+      "name": "Detail Properti & Tipe Kamar",
+      "route": "/hotels/the-haven-seminyak",
+      "role": "Public",
+      "waitForSelector": ".hotel-gallery, .room-card, main"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Masuk Akun",
+      "route": "/login",
+      "isOverlay": true,
+      "role": "Public",
+      "waitForSelector": ".auth-form"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Pendaftaran Akun",
+      "route": "/register",
+      "isOverlay": true,
+      "role": "Public",
+      "waitForSelector": ".auth-form"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Lupa Kata Sandi",
+      "route": "/forgot-password",
+      "isOverlay": true,
+      "role": "Public",
+      "waitForSelector": ".auth-form"
+    },
+    {
+      "module": "01-Public",
+      "name": "Layar Verifikasi Email",
+      "route": "/verify-email",
+      "isOverlay": true,
+      "role": "Public",
+      "waitForSelector": ".auth-form"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Reservasi Saya (Tab 1: Semua Reservasi)",
+      "route": "/account/bookings",
+      "role": "Customer",
+      "sessionStorage": {
+        "he-token": "2c01fdc10a2c3a3a5af5fcd359e99f44433aef5bfe7c6e809e7e50f4e53d111c"
+      },
+      "waitForSelector": ".account-page, .tabs"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Tab 2: Reservasi Akan Datang",
+      "route": "/account/bookings",
+      "role": "Customer",
+      "sessionStorage": {
+        "he-token": "2c01fdc10a2c3a3a5af5fcd359e99f44433aef5bfe7c6e809e7e50f4e53d111c"
+      },
+      "tabSelector": "button:has-text('Akan datang')",
+      "waitForSelector": ".account-page"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Tab 3: Riwayat Reservasi",
+      "route": "/account/bookings",
+      "role": "Customer",
+      "sessionStorage": {
+        "he-token": "2c01fdc10a2c3a3a5af5fcd359e99f44433aef5bfe7c6e809e7e50f4e53d111c"
+      },
+      "tabSelector": "button:has-text('Riwayat')",
+      "waitForSelector": ".account-page"
+    },
+    {
+      "module": "02-Customer-Portal",
+      "name": "Menu: Profil & Preferensi Akun",
+      "route": "/account/profile",
+      "role": "Customer",
+      "sessionStorage": {
+        "he-token": "2c01fdc10a2c3a3a5af5fcd359e99f44433aef5bfe7c6e809e7e50f4e53d111c"
+      },
+      "waitForSelector": ".profile-grid, .card"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Dashboard Operasional",
+      "route": "/manage/dashboard",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".stat-grid, .dashboard-welcome"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Reservasi",
+      "route": "/manage/bookings",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Aksi Menu Reservasi: Modal Reservasi Langsung",
+      "route": "/manage/bookings",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "clickSelector": "button:has-text('Reservasi langsung')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Check-in & Check-out",
+      "route": "/manage/check-in",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Daftar Tamu",
+      "route": "/manage/guests",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Housekeeping",
+      "route": "/manage/housekeeping",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Pembayaran & Refund",
+      "route": "/manage/payments",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Profil Hotel",
+      "route": "/manage/hotel/profile",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".property-card, .card"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Aksi Menu Profil Hotel: Modal Edit Profil Hotel",
+      "route": "/manage/hotel/profile",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "clickSelector": "button:has-text('Edit profil')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Tipe & Unit Kamar",
+      "route": "/manage/room-types",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Aksi Menu Tipe Kamar: Modal Tambah Tipe Kamar",
+      "route": "/manage/room-types",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "clickSelector": "button:has-text('Tipe kamar')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Aksi Menu Tipe Kamar: Modal Tambah Unit Kamar",
+      "route": "/manage/room-types",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "clickSelector": "button:has-text('Unit kamar')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Tarif & Kalender",
+      "route": "/manage/rates",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Aksi Menu Tarif: Modal Tambah Rate Plan",
+      "route": "/manage/rates",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "clickSelector": "button:has-text('Rate plan')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Aksi Menu Tarif: Modal Tambah Tarif Periode",
+      "route": "/manage/rates",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "clickSelector": "button:has-text('Tarif periode')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Ketersediaan",
+      "route": "/manage/availability",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".toolbar, .page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Laporan",
+      "route": "/manage/reports",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".stat-grid, .card"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Menu: Tim & Hak Akses",
+      "route": "/manage/staff",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "03-Manager-Workspace",
+      "name": "Aksi Menu Tim: Modal Undang Anggota",
+      "route": "/manage/staff",
+      "role": "Manager",
+      "sessionStorage": {
+        "he-token": "8c4db9a65e01885249ddd9fc5acd56cb87e595c99e50e7a34075a82136cbb904",
+        "he-hotel": "1"
+      },
+      "clickSelector": "button:has-text('Undang anggota')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Dashboard Platform",
+      "route": "/admin/dashboard",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".stat-grid, .dashboard-welcome"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Moderasi Hotel",
+      "route": "/admin/hotels",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Moderasi Hotel: Modal Tinjau Status",
+      "route": "/admin/hotels",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "clickSelector": "button:has-text('Tinjau / ubah status')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Akun Pengguna",
+      "route": "/admin/users",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Aksi Akun Pengguna: Modal Ubah Status Akun",
+      "route": "/admin/users",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "clickSelector": "button:has-text('Ubah status akun')",
+      "isOverlay": true,
+      "waitForSelector": ".modal, [role='dialog']"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Pengelola & Akses",
+      "route": "/admin/managers",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Semua Reservasi",
+      "route": "/admin/bookings",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Transaksi & Refund",
+      "route": "/admin/payments",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Audit Log",
+      "route": "/admin/audit-logs",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".page-heading"
+    },
+    {
+      "module": "04-Admin-Panel",
+      "name": "Menu: Konfigurasi Platform",
+      "route": "/admin/settings",
+      "role": "Admin",
+      "sessionStorage": {
+        "he-token": "cfea4cd4805e9436950276af6f95c87c7344ce651f257afc456e82690892d5ec"
+      },
+      "waitForSelector": ".settings-card, .card"
+    }
+  ]
+}
